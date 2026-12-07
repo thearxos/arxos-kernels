@@ -1,22 +1,22 @@
 {
   "manifest": "arxos-kernels/v1",
-  "updated": "2026-12-03",
+  "updated": "2026-12-07",
   "note": "Public history of every ARXOS kernel. Text only: the patch code and config stay private. Binaries live on Cloudflare R2 (current, fast) and archive.org / GitHub Releases (full history, rollback).",
   "flavors": {
     "linux-arxos": {
       "role": "default daily driver, newest mainline",
       "base": "ArxOS tuned",
-      "current": "7.3.7-1"
+      "current": "7.3.8-1"
     },
     "linux-arxos-rt": {
       "role": "real-time (RF, SDR, wireless capture)",
       "base": "ArxOS tuned",
-      "current": "7.3.7-1"
+      "current": "7.3.8-1"
     },
     "linux-arxos-zen": {
       "role": "gaming: huge pages always, NTSYNC built in for Windows games, sched-ext schedulers",
       "base": "ArxOS tuned",
-      "current": "7.3.7-1"
+      "current": "7.3.8-1"
     },
     "linux-arxos-stable": {
       "role": "retired: the 7.2 stable series reached end of life upstream and gets no more security fixes",
@@ -45,10 +45,85 @@
   "kernels": [
     {
       "flavor": "linux-arxos-zen",
+      "version": "7.3.8-1",
+      "upstream": "Linux 7.3.8",
+      "date": "2026-12",
+      "status": "current",
+      "changes": "Linux 7.3.8, built and published by the ARXOS kernel pipeline: hardening gate GREEN and a boot to userspace with taint 0, lockdown in integrity mode and no kernel warning. Gaming: huge pages always, NTSYNC built in, sched-ext. Same ARXOS patches and settings as the previous release.",
+      "artifacts": {
+        "kernel": {
+          "file": "linux-arxos-zen-7.3.8-1-x86_64.pkg.tar.zst",
+          "size": 159156402,
+          "sha256": "02bc71c64e56457acc804346a04a69f7c7c2fb125bad28c738316b33f91d134c"
+        },
+        "headers": {
+          "file": "linux-arxos-zen-headers-7.3.8-1-x86_64.pkg.tar.zst",
+          "size": 44853098,
+          "sha256": "46e1ca6dd4c96c2009083fcc7b5f7ed7f256e9921bc1d6f60c14966745ee083a"
+        }
+      },
+      "urls": {
+        "r2": "https://pub-d5ff3efb1d204998aa120ded02d070b9.r2.dev/kernels/",
+        "github": "https://github.com/thearxos/arxos-kernels/releases/download/linux-arxos-zen-7.3.8-1/",
+        "archive_org": null
+      }
+    },
+    {
+      "flavor": "linux-arxos-rt",
+      "version": "7.3.8-1",
+      "upstream": "Linux 7.3.8",
+      "date": "2026-12",
+      "status": "current",
+      "changes": "Linux 7.3.8, built and published by the ARXOS kernel pipeline: hardening gate GREEN and a boot to userspace with taint 0, lockdown in integrity mode and no kernel warning. Real-time (PREEMPT_RT). Same ARXOS patches and settings as the previous release.",
+      "artifacts": {
+        "kernel": {
+          "file": "linux-arxos-rt-7.3.8-1-x86_64.pkg.tar.zst",
+          "size": 165120496,
+          "sha256": "6c4fc9ebc799ebfb4a9632cbb0b4f2ed643136f011b74281b1dcb083fc99a1e1"
+        },
+        "headers": {
+          "file": "linux-arxos-rt-headers-7.3.8-1-x86_64.pkg.tar.zst",
+          "size": 46417041,
+          "sha256": "b82cdf579233ef2ff549c3d55f2a60a88c71cd7246aa56a72cc565f8dc68e2c7"
+        }
+      },
+      "urls": {
+        "r2": "https://pub-d5ff3efb1d204998aa120ded02d070b9.r2.dev/kernels/",
+        "github": "https://github.com/thearxos/arxos-kernels/releases/download/linux-arxos-rt-7.3.8-1/",
+        "archive_org": null
+      }
+    },
+    {
+      "flavor": "linux-arxos",
+      "version": "7.3.8-1",
+      "upstream": "Linux 7.3.8",
+      "date": "2026-12",
+      "status": "current",
+      "changes": "Linux 7.3.8, built and published by the ARXOS kernel pipeline: hardening gate GREEN and a boot to userspace with taint 0, lockdown in integrity mode and no kernel warning. Same ARXOS patches and settings as the previous release.",
+      "artifacts": {
+        "kernel": {
+          "file": "linux-arxos-7.3.8-1-x86_64.pkg.tar.zst",
+          "size": 159102745,
+          "sha256": "f54782cd7538cfdf8c288e367fba35b863070d1653b3f2e2fb6973c4ad37f5ca"
+        },
+        "headers": {
+          "file": "linux-arxos-headers-7.3.8-1-x86_64.pkg.tar.zst",
+          "size": 44846146,
+          "sha256": "9ba067390a4fd6f1b1db61731e180abb080b4b3e4f95f9e334f56908bf80c9dd"
+        }
+      },
+      "urls": {
+        "r2": "https://pub-d5ff3efb1d204998aa120ded02d070b9.r2.dev/kernels/",
+        "github": "https://github.com/thearxos/arxos-kernels/releases/download/linux-arxos-7.3.8-1/",
+        "archive_org": null
+      }
+    },
+    {
+      "flavor": "linux-arxos-zen",
       "version": "7.3.7-1",
       "upstream": "Linux 7.3.7",
       "date": "2026-12",
-      "status": "current",
+      "status": "retired",
       "changes": "Linux 7.3.7, built and published by the ARXOS kernel pipeline: hardening gate GREEN and a boot to userspace with taint 0, lockdown in integrity mode and no kernel warning. Gaming: huge pages always, NTSYNC built in, sched-ext. Same ARXOS patches and settings as the previous release.",
       "artifacts": {
         "kernel": {
@@ -63,7 +138,7 @@
         }
       },
       "urls": {
-        "r2": "https://pub-d5ff3efb1d204998aa120ded02d070b9.r2.dev/kernels/",
+        "r2": null,
         "github": "https://github.com/thearxos/arxos-kernels/releases/download/linux-arxos-zen-7.3.7-1/",
         "archive_org": "https://archive.org/download/arxos-linux-arxos-zen-7.3.7-1/"
       },
@@ -74,7 +149,7 @@
       "version": "7.3.7-1",
       "upstream": "Linux 7.3.7",
       "date": "2026-12",
-      "status": "current",
+      "status": "retired",
       "changes": "Linux 7.3.7, built and published by the ARXOS kernel pipeline: hardening gate GREEN and a boot to userspace with taint 0, lockdown in integrity mode and no kernel warning. Real-time (PREEMPT_RT). Same ARXOS patches and settings as the previous release.",
       "artifacts": {
         "kernel": {
@@ -89,7 +164,7 @@
         }
       },
       "urls": {
-        "r2": "https://pub-d5ff3efb1d204998aa120ded02d070b9.r2.dev/kernels/",
+        "r2": null,
         "github": "https://github.com/thearxos/arxos-kernels/releases/download/linux-arxos-rt-7.3.7-1/",
         "archive_org": "https://archive.org/download/arxos-linux-arxos-rt-7.3.7-1/"
       },
@@ -100,7 +175,7 @@
       "version": "7.3.7-1",
       "upstream": "Linux 7.3.7",
       "date": "2026-12",
-      "status": "current",
+      "status": "retired",
       "changes": "Linux 7.3.7, built and published by the ARXOS kernel pipeline: hardening gate GREEN and a boot to userspace with taint 0, lockdown in integrity mode and no kernel warning. Same ARXOS patches and settings as the previous release.",
       "artifacts": {
         "kernel": {
@@ -115,7 +190,7 @@
         }
       },
       "urls": {
-        "r2": "https://pub-d5ff3efb1d204998aa120ded02d070b9.r2.dev/kernels/",
+        "r2": null,
         "github": "https://github.com/thearxos/arxos-kernels/releases/download/linux-arxos-7.3.7-1/",
         "archive_org": "https://archive.org/download/arxos-linux-arxos-7.3.7-1/"
       },
